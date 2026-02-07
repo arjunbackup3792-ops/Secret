@@ -1,0 +1,187 @@
+:root {
+    --bg-color: #ffe6eb;
+    --primary-pink: #ff8fab;
+    --dark-pink: #fb6f92;
+    --text-color: #6d4c41; /* Warm brown */
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(255, 143, 171, 0.4);
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-body);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Floating Hearts Background */
+.bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.heart-bg {
+    position: absolute;
+    color: rgba(255, 143, 171, 0.3);
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Page Transitions */
+.page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 600px;
+    padding: 2rem;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+h1 {
+    font-family: var(--font-heading);
+    color: var(--dark-pink);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+
+.btn:hover {
+    transform: scale(1.1) rotate(-2deg);
+    background-color: var(--dark-pink);
+    box-shadow: 0 6px 20px rgba(251, 111, 146, 0.6);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Specific Section Styles */
+
+/* Funny Page */
+.shake-text {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(4px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+    40%, 60% { transform: translate3d(8px, 0, 0); }
+}
+
+.emoji-container {
+    font-size: 4rem;
+    margin: 20px 0;
+    animation: bounce 1s infinite alternate;
+}
+
+/* Love Letter */
+.letter-box {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    max-height: 400px;
+    overflow-y: auto;
+    width: 100%;
+    text-align: left;
+    border: 2px dashed var(--primary-pink);
+    font-size: 1.1rem;
+    white-space: pre-line; /* Handle newlines from API */
+}
+
+/* Runaway Button Container */
+.relative-container {
+    position: relative;
+    width: 100%;
+    height: 100px; /* Give room for movement */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Celebration */
+.rose {
+    font-size: 6rem;
+    animation: bloom 2s ease-in-out infinite alternate;
+    margin: 20px 0;
+}
+
+@keyframes bloom {
+    from { transform: scale(1); filter: drop-shadow(0 0 5px red); }
+    to { transform: scale(1.2); filter: drop-shadow(0 0 20px red); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .btn { padding: 12px 25px; font-size: 1rem; }
+}

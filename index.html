@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="bg-hearts"></div>
+
+    <main id="app">
+        <!-- 1. Start Page -->
+        <section id="page-start" class="page active">
+            <h1>Hi baby! 🥺👋</h1>
+            <p class="subtitle">I have something to ask you...</p>
+            <button class="btn primary-btn" onclick="goToPage('page-like')">Click me baby 🥺💖</button>
+        </section>
+
+        <!-- 2. Do You Like Me Page -->
+        <section id="page-like" class="page hidden">
+            <h1>Do you like me? 🥺👉👈💗</h1>
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="goToPage('page-letter')">Yes 💕</button>
+                <button class="btn no-btn" onclick="goToPage('page-funny')">No 😤</button>
+            </div>
+        </section>
+
+        <!-- 3. Funny Page (If No) -->
+        <section id="page-funny" class="page hidden">
+            <h1 class="shake-text">How dare you 😭💔</h1>
+            <p>Try again!! 😡</p>
+            <div class="emoji-container">😤😠😿</div>
+            <button class="btn retry-btn" onclick="goToPage('page-like')">Okay okay I like you 🙈</button>
+        </section>
+
+        <!-- 4. Love Letter Page -->
+        <section id="page-letter" class="page hidden">
+            <h1>A little note for you... 💌</h1>
+            <div id="love-letter-content" class="letter-box">
+                <!-- Content will be loaded via API -->
+                <span class="loading">Loading your letter... ✨</span>
+            </div>
+            <button class="btn primary-btn" onclick="goToPage('page-valentine')">Continue 💌</button>
+        </section>
+
+        <!-- 5. Valentine Question Page -->
+        <section id="page-valentine" class="page hidden">
+            <h1>Will you be my Valentine? 🌹💖</h1>
+            <div class="buttons relative-container">
+                <button class="btn yes-btn" onclick="celebrate()">Yes 😍</button>
+                <button class="btn no-btn" id="runaway-btn" onmouseover="moveButton(this)">No 🙄</button>
+            </div>
+        </section>
+
+        <!-- 6. Celebration Page -->
+        <section id="page-celebration" class="page hidden">
+            <h1>YAYYY!! She said YESSS 😭💖</h1>
+            <div class="rose-container">
+                <div class="rose">🌹</div>
+            </div>
+            <p class="celebrate-text">Happy Rose Day my love 🌹</p>
+            <p class="sub-celebrate">I'm the luckiest person in the world! 🥰</p>
+            <button class="btn replay-btn" onclick="location.reload()">Replay our story 💞</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
